@@ -1,3 +1,4 @@
+
 require("dotenv").config()
 
 const express = require("express")
@@ -15,8 +16,14 @@ const app = express()
 // DNS configuration for MongoDB Atlas
 dns.setServers(["8.8.8.8", "8.8.4.4"])
 
-// Middleware
-app.use(cors())
+// CORS configuration
+const corsOptions = {
+  origin: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}
+
+app.use(cors(corsOptions))
 app.use(express.json())
 
 // Test route
@@ -40,7 +47,7 @@ mongoose
     console.log("✅ Connected to MongoDB Atlas")
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`)
+      console.log(`🚀 Server running on port ${PORT}`)
     })
   })
   .catch((err) => {
